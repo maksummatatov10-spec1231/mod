@@ -1,0 +1,7 @@
+# окружение анализа
+.venv/
+__pycache__/
+
+# исходные (тяжёлые) копии jar — берутся из ветки main / Google Drive
+analysis/aethereal.jar
+analysis/leonware.jar
