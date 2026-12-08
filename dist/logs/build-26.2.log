@@ -23,16 +23,16 @@ Fabric Loom: 1.16.3
 > Task :processIncludeJars
 > Task :sourcesJar
 > Task :clientClasses
-> Task :jar
-> Task :assemble
 > Task :compileTestJava NO-SOURCE
 > Task :processTestResources NO-SOURCE
 > Task :testClasses UP-TO-DATE
 > Task :test NO-SOURCE
 > Task :validateAccessWidener NO-SOURCE
 > Task :check UP-TO-DATE
+> Task :jar
+> Task :assemble
 > Task :build
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796711397604.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796711618123.json
 
-BUILD SUCCESSFUL in 41s
+BUILD SUCCESSFUL in 40s
 5 actionable tasks: 5 executed
