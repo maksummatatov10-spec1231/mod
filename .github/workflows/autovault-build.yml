@@ -3,7 +3,11 @@ name: autovault-build
 on:
   push:
     branches: ['arena/**']
-    paths: ['autovault/**', '.github/workflows/autovault-build.yml']
+    paths:
+      - 'autovault/*/src/**'
+      - 'autovault/*/build.gradle'
+      - 'autovault/*/gradle.properties'
+      - '.github/workflows/autovault-build.yml'
   workflow_dispatch:
 
 permissions:

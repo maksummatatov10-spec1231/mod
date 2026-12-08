@@ -5,3 +5,7 @@ __pycache__/
 # исходные (тяжёлые) копии jar — берутся из ветки main / Google Drive
 analysis/aethereal.jar
 analysis/leonware.jar
+
+# артефакт поставки (лежит на Drive, в git не нужен)
+autovault-1.2.0-source.zip
+analysis/autovault/builds/
