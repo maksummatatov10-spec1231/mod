@@ -1,0 +1,86 @@
+name: autovault-build
+
+on:
+  push:
+    branches: ['arena/**']
+    paths: ['autovault/**', '.github/workflows/autovault-build.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autovault-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build 26.2 and 26.3
+        shell: bash
+        run: |
+          set -u
+          rm -rf dist
+          mkdir -p dist/jars dist/logs
+          status=0
+
+          for MC in 26.2 26.3; do
+            echo "============================== $MC =============================="
+            cd "autovault/$MC"
+            chmod +x gradlew
+            set +e
+            ./gradlew build --console=plain --stacktrace --no-daemon > build.log 2>&1
+            rc=$?
+            set -e
+            echo "exit code: $rc"
+            tail -n 400 build.log > "../../dist/logs/build-$MC.log"
+            if [ "$rc" -ne 0 ]; then
+              status=1
+              echo "BUILD FAILED for $MC"
+            else
+              for f in build/libs/*.jar; do
+                [ -e "$f" ] || continue
+                cp "$f" "../../dist/jars/$(basename "$f")"
+                echo "artifact: $(basename "$f") ($(stat -c%s "$f") bytes)"
+              done
+            fi
+            cd ../..
+          done
+
+          echo "== dist =="
+          find dist -type f -printf '%p %s bytes\n' | sort
+          exit $status
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: autovault-dist
+          path: dist
+          if-no-files-found: warn
+
+      - name: Publish results back to branch
+        if: always()
+        shell: bash
+        run: |
+          git config user.name "autovault-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -f dist
+          if git diff --cached --quiet; then
+            echo "nothing to publish"
+          else
+            git commit -m "ci: autovault build results [skip ci]"
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+              sleep 5
+            done
+          fi

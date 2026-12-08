@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "autovault",
+  "version": "${version}",
+  "name": "Auto Vault",
+  "description": "Automatically opens vaults in trial chambers and filters dropped items (trident, mace, heavy core, enchanted books and any custom item). / Автоматически открывает сейфы (vaults) в испытательных комнатах и фильтрует выпадающие предметы.",
+  "authors": [
+    "Fix85"
+  ],
+  "contributors": [
+    "Port to Minecraft 26.3, fixes and improvements"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/auto-vault",
+    "sources": "https://github.com/Fix85/AutoVault",
+    "issues": "https://github.com/Fix85/AutoVault/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/autovault/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.fix85.AutoVaultClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
